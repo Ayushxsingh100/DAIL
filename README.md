@@ -17,6 +17,7 @@ Complete. All build phases P0–P10 passed external review (`docs/PHASE_GATES.md
 - **Impact analysis:** recall 203/203, precision 203/272; truth recall 69/69.
 - **Unsafe promotions:** A 45 of 110 promotions; B, C and C′ 0 of 63. **False rejections:** B, C and C′ 2/65.
 - **DAIL–oracle agreement (κ, before adjudication):** 1.0 per invariant over the PASS/FAIL cells. Six DAIL-UNSUPPORTED/oracle-PASS cells are reported apart and were not adjudicated.
+- **Human label audit (post hoc, one person; C-262):** the first author labelled 32 test scenarios (276 cells) by hand; all 276 agreed with the oracle. See TerraPreserve `AUDIT_REPORT_v1.md` and its protocol `docs/AUDIT_PROTOCOL_v1.md`.
 
 H1 follows largely from condition A's design (a target-only check cannot see a regression of another invariant); see the paper.
 
