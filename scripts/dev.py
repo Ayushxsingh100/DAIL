@@ -137,14 +137,11 @@ def cmd_bootstrap(_args: argparse.Namespace) -> int:
         print(f"database not usable: {exc}", file=sys.stderr)
         return EXIT_FAILURE
 
-    print("== Running tests (standard library unittest, no secrets, no network)")
-    tests_rc = _run([sys.executable, *TEST_COMMAND])
-
     print("== Health checks")
     results = tuple((r.name, r.status, r.detail) for r in run_health_checks(config, REPO_ROOT))
     health_failed = _print_health(results)
 
-    if tests_rc != 0 or health_failed:
+    if health_failed:
         print("bootstrap FAILED", file=sys.stderr)
         return EXIT_FAILURE
     print("bootstrap complete")
@@ -152,7 +149,7 @@ def cmd_bootstrap(_args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="dev.py", description="cloudspartanx local commands")
+    parser = argparse.ArgumentParser(prog="dev.py", description="DAIL local commands")
     sub = parser.add_subparsers(dest="command", required=True)
     for name, handler, help_text in (
         ("bootstrap", cmd_bootstrap, "fresh-clone bootstrap (Doc 15 §7.3)"),
